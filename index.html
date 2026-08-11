@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur avec Notifications</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4a90d9">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Calculateur">
+</head>
+<body>
+    <div class="container">
+        <h1>🔔 Calculateur avec Notifications</h1>
+        
+        <div class="card">
+            <h2>📊 Calcul</h2>
+            
+            <div class="input-group">
+                <label for="total">Nombre total :</label>
+                <input type="number" id="total" placeholder="Ex: 100" min="1">
+            </div>
+            
+            <div class="input-group">
+                <label for="fois">Nombre de fois :</label>
+                <input type="number" id="fois" placeholder="Ex: 5" min="1">
+            </div>
+            
+            <div class="input-group result-group">
+                <label for="resultat">RÃ©sultat :</label>
+                <input type="text" id="resultat" readonly placeholder="0">
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>⏰ Notifications</h2>
+            
+            <div class="input-group">
+                <label for="interval">Intervalle (heures) :</label>
+                <input type="number" id="interval" placeholder="Ex: 2" min="0.1" step="0.1">
+            </div>
+            
+            <button id="btn-permission" class="btn btn-secondary">
+                🔔 Autoriser les notifications
+            </button>
+            
+            <button id="btn-start" class="btn btn-primary" disabled>
+                ▶️ Démarrer les notifications
+            </button>
+            
+            <button id="btn-stop" class="btn btn-danger" disabled>
+                ⏹️ ArrÃªter
+            </button>
+        </div>
+        
+        <div class="card">
+            <h2>📈 Statut</h2>
+            <div id="status" class="status">
+                <p>En attente de configuration...</p>
+            </div>
+            
+            <div id="progress" class="progress-container" style="display: none;">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <p id="progress-text">0 / 0 notifications envoyÃ©es</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>📝 Journal</h2>
+            <div id="log" class="log"></div>
+            <button id="btn-clear" class="btn btn-small">🗑️ Effacer le journal</button>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
